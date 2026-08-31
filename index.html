@@ -8,160 +8,99 @@
   <meta name="apple-mobile-web-app-title" content="Fliqo">
   <title>fliqo · 1 sept. 2026</title>
   <style>
-    * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-    :root {
-      --y:#FFD93D; --navy:#08080F; --card:#12121E;
-      --purple:#6B46F5; --dim:rgba(255,255,255,0.42);
-      --border:rgba(255,255,255,0.08);
-    }
-    body {
-      background:var(--navy); color:#fff;
-      font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-      max-width:430px; margin:0 auto; min-height:100vh;
-      padding-top:env(safe-area-inset-top);
-      padding-bottom:env(safe-area-inset-bottom);
-    }
-    .screen { display:none; flex-direction:column; min-height:100vh; }
-    .screen.active { display:flex; }
+    *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+    :root{--y:#FFD93D;--navy:#08080F;--card:#12121E;--purple:#6B46F5;--dim:rgba(255,255,255,0.42);--border:rgba(255,255,255,0.08);}
+    body{background:var(--navy);color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:430px;margin:0 auto;min-height:100vh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);}
+    .screen{display:none;flex-direction:column;min-height:100vh;}
+    .screen.active{display:flex;}
 
     /* HOME */
-    .hdr { padding:52px 22px 16px; display:flex; justify-content:space-between; align-items:center; }
-    .logo { font-size:24px; font-weight:900; letter-spacing:-1px; }
-    .logo span { color:var(--y); }
-    .week-tag {
-      font-size:11px; font-weight:700; color:var(--dim);
-      background:rgba(255,255,255,0.05); border:1px solid var(--border);
-      border-radius:20px; padding:5px 12px; letter-spacing:0.3px;
-    }
-    .progress-bar {
-      margin:0 22px 18px;
-      background:rgba(255,255,255,0.06); border-radius:8px;
-      padding:12px 16px; display:flex; align-items:center; gap:10px;
-    }
-    .prog-label { font-size:12px; color:var(--dim); flex:1; }
-    .prog-dots { display:flex; gap:5px; }
-    .prog-dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.12); }
-    .prog-dot.done { background:var(--y); }
-    .pillars { padding:0 18px 20px; display:flex; flex-direction:column; gap:9px; }
-    .ptile {
-      background:var(--card); border:1px solid var(--border);
-      border-radius:16px; padding:15px 16px;
-      display:flex; align-items:center; gap:13px;
-      cursor:pointer; transition:border-color 0.2s, transform 0.12s;
-      user-select:none;
-    }
-    .ptile:active { transform:scale(0.98); }
-    .ptile.done { border-color:rgba(255,217,61,0.3); }
-    .pemoji { font-size:20px; width:32px; text-align:center; }
-    .pinfo { flex:1; }
-    .pname { font-size:14px; font-weight:700; }
-    .psub { font-size:11px; color:var(--dim); margin-top:2px; }
-    .pstatus { width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,0.1); flex-shrink:0; transition:background 0.2s; }
-    .ptile.done .pstatus { background:var(--y); }
-    .formation {
-      margin:4px 18px 36px;
-      background:rgba(107,70,245,0.07); border:1px solid rgba(107,70,245,0.18);
-      border-radius:16px; padding:18px;
-    }
-    .flabel { font-size:10px; font-weight:800; letter-spacing:1.2px; color:var(--purple); text-transform:uppercase; margin-bottom:8px; }
-    .ftitle { font-size:14px; font-weight:700; margin-bottom:6px; }
-    .fdesc { font-size:12px; color:var(--dim); line-height:1.55; margin-bottom:12px; }
-    .flink {
-      display:inline-block; font-size:12px; font-weight:700; color:var(--purple);
-      background:rgba(107,70,245,0.1); border:1px solid rgba(107,70,245,0.22);
-      border-radius:10px; padding:7px 13px; text-decoration:none;
-    }
+    .hdr{padding:52px 22px 16px;display:flex;justify-content:space-between;align-items:center;}
+    .logo{font-size:24px;font-weight:900;letter-spacing:-1px;}
+    .logo span{color:var(--y);}
+    .week-tag{font-size:11px;font-weight:700;color:var(--dim);background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:20px;padding:5px 12px;}
+    .prog-row{margin:0 22px 16px;background:rgba(255,255,255,0.05);border-radius:10px;padding:11px 15px;display:flex;align-items:center;gap:10px;}
+    .prog-label{font-size:12px;color:var(--dim);flex:1;}
+    .prog-dots{display:flex;gap:5px;}
+    .pdot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.12);transition:background 0.3s;}
+    .pdot.done{background:var(--y);}
+    .pillars{padding:0 18px 18px;display:flex;flex-direction:column;gap:9px;}
+    .ptile{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:border-color 0.2s,transform 0.12s;user-select:none;}
+    .ptile:active{transform:scale(0.98);}
+    .ptile.done{border-color:rgba(255,217,61,0.3);}
+    .pemoji{font-size:20px;width:30px;text-align:center;}
+    .pinfo{flex:1;}
+    .pname{font-size:14px;font-weight:700;}
+    .psub{font-size:11px;color:var(--dim);margin-top:2px;}
+    .pstatus{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.1);flex-shrink:0;}
+    .ptile.done .pstatus{background:var(--y);}
+    .formation{margin:4px 18px 36px;background:rgba(107,70,245,0.07);border:1px solid rgba(107,70,245,0.18);border-radius:16px;padding:18px;}
+    .flabel{font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--purple);text-transform:uppercase;margin-bottom:8px;}
+    .ftitle{font-size:14px;font-weight:700;margin-bottom:6px;}
+    .fdesc{font-size:12px;color:var(--dim);line-height:1.55;margin-bottom:12px;}
+    .flink{display:inline-block;font-size:12px;font-weight:700;color:var(--purple);background:rgba(107,70,245,0.1);border:1px solid rgba(107,70,245,0.22);border-radius:10px;padding:7px 13px;text-decoration:none;}
 
-    /* BACK */
-    .back { display:inline-flex; align-items:center; gap:5px; margin:50px 20px 0;
-      font-size:14px; font-weight:600; color:var(--dim); background:none; border:none; cursor:pointer; }
+    /* NAV */
+    .back{display:inline-flex;align-items:center;gap:5px;margin:50px 20px 0;font-size:14px;font-weight:600;color:var(--dim);background:none;border:none;cursor:pointer;}
 
-    /* CARD SCREEN */
-    .c-hdr { padding:14px 22px 0; }
-    .ctag {
-      display:inline-flex; align-items:center; gap:6px;
-      font-size:11px; font-weight:700; color:var(--y);
-      background:rgba(255,217,61,0.1); border:1px solid rgba(255,217,61,0.2);
-      border-radius:20px; padding:5px 12px;
-    }
-    .ctitle { font-size:20px; font-weight:800; margin-top:10px; line-height:1.25; padding:0 2px; }
-    .card-area { padding:18px; flex:1; display:flex; flex-direction:column; }
-    .card-box {
-      background:var(--card); border:1px solid var(--border);
-      border-radius:20px; padding:24px; flex:1;
-      display:flex; flex-direction:column; justify-content:space-between;
-    }
-    .ctext { font-size:16px; line-height:1.65; font-weight:500; }
-    .cdots { display:flex; gap:6px; margin-top:20px; }
-    .cdot { height:5px; border-radius:3px; background:rgba(255,255,255,0.12); transition:all 0.25s; }
-    .cdot.on { background:var(--y); }
+    /* CARDS */
+    .c-hdr{padding:14px 22px 0;}
+    .ctag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--y);background:rgba(255,217,61,0.1);border:1px solid rgba(255,217,61,0.2);border-radius:20px;padding:5px 12px;}
+    .bonus-tag{color:#A78BFA;background:rgba(167,139,250,0.1);border-color:rgba(167,139,250,0.25);}
+    .ctitle{font-size:20px;font-weight:800;margin-top:10px;line-height:1.25;padding:0 2px;}
+    .card-area{padding:18px;flex:1;display:flex;flex-direction:column;}
+    .card-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px 22px 16px;flex:1;display:flex;flex-direction:column;justify-content:space-between;}
+    .ctext{font-size:16px;line-height:1.65;font-weight:500;}
+    .src-link{display:inline-flex;align-items:center;gap:5px;margin-top:14px;font-size:11px;font-weight:600;color:rgba(255,255,255,0.28);text-decoration:none;transition:color 0.2s;}
+    .src-link:hover{color:rgba(255,255,255,0.55);}
+    .cdots{display:flex;gap:6px;margin-top:12px;}
+    .cdot{height:4px;border-radius:2px;background:rgba(255,255,255,0.12);transition:all 0.25s;}
+    .cdot.on{background:var(--y);}
 
     /* BUTTONS */
-    .btn-y {
-      width:100%; padding:15px; background:var(--y); color:#000;
-      font-size:15px; font-weight:800; border:none; border-radius:14px;
-      cursor:pointer; margin-top:14px; transition:opacity 0.15s, transform 0.12s;
-    }
-    .btn-y:active { opacity:0.85; transform:scale(0.98); }
-    .btn-ghost {
-      width:100%; padding:13px; background:transparent; color:var(--dim);
-      font-size:14px; font-weight:600; border:1px solid var(--border);
-      border-radius:14px; cursor:pointer; margin-top:10px;
-    }
+    .btn-y{width:100%;padding:15px;background:var(--y);color:#000;font-size:15px;font-weight:800;border:none;border-radius:14px;cursor:pointer;margin-top:14px;transition:opacity 0.15s,transform 0.12s;}
+    .btn-y:active{opacity:0.85;transform:scale(0.98);}
+    .btn-ghost{width:100%;padding:13px;background:transparent;color:var(--dim);font-size:14px;font-weight:600;border:1px solid var(--border);border-radius:14px;cursor:pointer;margin-top:10px;}
+    .btn-purple{width:100%;padding:14px;background:rgba(107,70,245,0.12);color:#A78BFA;font-size:14px;font-weight:700;border:1px solid rgba(107,70,245,0.3);border-radius:14px;cursor:pointer;margin-top:10px;}
 
     /* QUIZ */
-    .quiz-area { padding:18px; flex:1; display:flex; flex-direction:column; }
-    .qbars { display:flex; gap:4px; margin-bottom:18px; }
-    .qbar { flex:1; height:3px; border-radius:2px; background:rgba(255,255,255,0.1); transition:background 0.3s; }
-    .qbar.done { background:var(--y); }
-    .qcard { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:20px; margin-bottom:14px; }
-    .qnum { font-size:11px; font-weight:700; color:var(--dim); margin-bottom:9px; letter-spacing:0.3px; }
-    .qtext { font-size:15px; font-weight:600; line-height:1.5; }
-    .qdots { display:flex; gap:5px; margin-top:11px; }
-    .qdot { width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,0.13); transition:background 0.2s; }
-    .qdot.used { background:#E05050; }
-    .opts { display:flex; flex-direction:column; gap:9px; }
-    .opt {
-      padding:13px 15px; background:var(--card); border:1px solid var(--border);
-      border-radius:13px; display:flex; align-items:flex-start; gap:11px;
-      cursor:pointer; font-size:14px; font-weight:500; line-height:1.4;
-      text-align:left; color:#fff; transition:border-color 0.2s, background 0.2s;
-      width:100%;
-    }
-    .opt:disabled { opacity:0.4; cursor:default; }
-    .opt.correct { border-color:var(--y); background:rgba(255,217,61,0.07); }
-    .opt.wrong { border-color:#E05050; background:rgba(224,80,80,0.06); }
-    .oletter {
-      width:26px; height:26px; border-radius:7px;
-      background:rgba(255,255,255,0.07); display:flex;
-      align-items:center; justify-content:center;
-      font-size:11px; font-weight:800; flex-shrink:0; margin-top:1px;
-    }
-    .opt.correct .oletter { background:var(--y); color:#000; }
-    .opt.wrong .oletter { background:#E05050; }
-    .fb { margin-top:12px; padding:11px 15px; border-radius:11px; font-size:13px; font-weight:600; display:none; }
-    .fb.show { display:block; }
-    .fb.good { background:rgba(255,217,61,0.09); border:1px solid rgba(255,217,61,0.22); color:var(--y); }
-    .fb.bad { background:rgba(224,80,80,0.07); border:1px solid rgba(224,80,80,0.2); color:#FF8888; }
+    .quiz-area{padding:18px;flex:1;display:flex;flex-direction:column;}
+    .qbars{display:flex;gap:4px;margin-bottom:18px;}
+    .qbar{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,0.1);transition:background 0.3s;}
+    .qbar.done{background:var(--y);}
+    .qcard{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:14px;}
+    .qnum{font-size:11px;font-weight:700;color:var(--dim);margin-bottom:9px;}
+    .qtext{font-size:15px;font-weight:600;line-height:1.5;}
+    .qdots{display:flex;gap:5px;margin-top:11px;}
+    .qdot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.13);transition:background 0.2s;}
+    .qdot.used{background:#E05050;}
+    .opts{display:flex;flex-direction:column;gap:9px;}
+    .opt{padding:13px 15px;background:var(--card);border:1px solid var(--border);border-radius:13px;display:flex;align-items:flex-start;gap:11px;cursor:pointer;font-size:14px;font-weight:500;line-height:1.4;text-align:left;color:#fff;transition:border-color 0.2s;width:100%;}
+    .opt:disabled{opacity:0.4;cursor:default;}
+    .opt.correct{border-color:var(--y);background:rgba(255,217,61,0.07);}
+    .opt.wrong{border-color:#E05050;background:rgba(224,80,80,0.06);}
+    .oletter{width:26px;height:26px;border-radius:7px;background:rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;margin-top:1px;}
+    .opt.correct .oletter{background:var(--y);color:#000;}
+    .opt.wrong .oletter{background:#E05050;}
+    .fb{margin-top:12px;padding:11px 15px;border-radius:11px;font-size:13px;font-weight:600;display:none;}
+    .fb.show{display:block;}
+    .fb.good{background:rgba(255,217,61,0.09);border:1px solid rgba(255,217,61,0.22);color:var(--y);}
+    .fb.bad{background:rgba(224,80,80,0.07);border:1px solid rgba(224,80,80,0.2);color:#FF8888;}
 
     /* REWARD */
-    .reward-area { padding:44px 24px 32px; display:flex; flex-direction:column; align-items:center; flex:1; }
-    .rem { font-size:54px; margin-bottom:14px; }
-    .rtitle { font-size:26px; font-weight:900; text-align:center; margin-bottom:7px; }
-    .rsub { font-size:13px; color:var(--dim); text-align:center; margin-bottom:28px; }
-    .pbox { width:100%; background:rgba(255,217,61,0.05); border:1px solid rgba(255,217,61,0.18); border-radius:16px; padding:18px; margin-bottom:12px; }
-    .plabel { font-size:10px; font-weight:800; letter-spacing:1.2px; color:var(--y); text-transform:uppercase; margin-bottom:9px; }
-    .ptext { font-size:14px; line-height:1.6; color:rgba(255,255,255,0.78); font-style:italic; }
-    .copy-btn {
-      width:100%; padding:13px; background:rgba(255,217,61,0.09);
-      border:1px solid rgba(255,217,61,0.22); border-radius:12px;
-      color:var(--y); font-size:14px; font-weight:700; cursor:pointer; margin-bottom:14px;
-    }
-    .challenge { font-size:13px; color:var(--dim); text-align:center; font-style:italic; margin-bottom:22px; line-height:1.5; }
+    .reward-area{padding:44px 24px 32px;display:flex;flex-direction:column;align-items:center;flex:1;}
+    .rem{font-size:52px;margin-bottom:14px;}
+    .rtitle{font-size:26px;font-weight:900;text-align:center;margin-bottom:7px;}
+    .rsub{font-size:13px;color:var(--dim);text-align:center;margin-bottom:26px;}
+    .pbox{width:100%;background:rgba(255,217,61,0.05);border:1px solid rgba(255,217,61,0.18);border-radius:16px;padding:18px;margin-bottom:12px;}
+    .plabel{font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--y);text-transform:uppercase;margin-bottom:9px;}
+    .ptext{font-size:14px;line-height:1.6;color:rgba(255,255,255,0.78);font-style:italic;}
+    .copy-btn{width:100%;padding:13px;background:rgba(255,217,61,0.09);border:1px solid rgba(255,217,61,0.22);border-radius:12px;color:var(--y);font-size:14px;font-weight:700;cursor:pointer;margin-bottom:14px;}
+    .challenge{font-size:13px;color:var(--dim);text-align:center;font-style:italic;margin-bottom:22px;line-height:1.5;padding:0 8px;}
 
     /* CONFETTI */
-    @keyframes fall { to { transform:translateY(110vh) rotate(720deg); opacity:0; } }
-    .cp { position:fixed; border-radius:2px; animation:fall linear forwards; pointer-events:none; z-index:999; }
+    @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+    .cp{position:fixed;border-radius:2px;animation:fall linear forwards;pointer-events:none;z-index:999;}
   </style>
 </head>
 <body>
@@ -172,7 +111,7 @@
     <div class="logo">fli<span>q</span>o</div>
     <div class="week-tag">1 sept. 2026</div>
   </div>
-  <div class="progress-bar">
+  <div class="prog-row">
     <div class="prog-label">Ta progression cette semaine</div>
     <div class="prog-dots" id="prog-dots"></div>
   </div>
@@ -187,7 +126,7 @@
 
 <!-- CARDS -->
 <div class="screen" id="s-card">
-  <button class="back" onclick="goHome()">← Accueil</button>
+  <button class="back" id="c-back"></button>
   <div class="c-hdr">
     <div class="ctag" id="c-tag"></div>
     <div class="ctitle" id="c-title"></div>
@@ -195,6 +134,7 @@
   <div class="card-area">
     <div class="card-box">
       <div class="ctext" id="c-text"></div>
+      <a class="src-link" id="c-src" href="#" target="_blank">📎 Source</a>
       <div class="cdots" id="c-dots"></div>
     </div>
     <button class="btn-y" id="c-btn"></button>
@@ -203,7 +143,7 @@
 
 <!-- QUIZ -->
 <div class="screen" id="s-quiz">
-  <button class="back" onclick="goHome()">← Accueil</button>
+  <button class="back" id="q-back"></button>
   <div class="quiz-area">
     <div class="qbars" id="q-bars"></div>
     <div class="qcard">
@@ -229,8 +169,20 @@
     </div>
     <button class="copy-btn" id="r-copy" onclick="copyPrompt()">Copier le prompt</button>
     <div class="challenge" id="r-challenge"></div>
-    <button class="btn-y" onclick="goHome()">Retour à l'accueil</button>
+    <button class="btn-purple" onclick="startBonus()">Approfondir ce sujet →</button>
+    <button class="btn-y" onclick="goHome()" style="margin-top:10px;">Retour à l'accueil</button>
     <button class="btn-ghost" onclick="redoQuiz()">Rejouer le quiz</button>
+  </div>
+</div>
+
+<!-- BONUS REWARD -->
+<div class="screen" id="s-breward">
+  <div class="reward-area">
+    <div class="rem">🧠</div>
+    <div class="rtitle">Bien vu !</div>
+    <div class="rsub">Tu es allé plus loin. C'est comme ça qu'on progresse.</div>
+    <button class="btn-y" onclick="goHome()">Retour à l'accueil</button>
+    <button class="btn-ghost" onclick="showReward()">Retour au prompt</button>
   </div>
 </div>
 
@@ -241,131 +193,186 @@ const PILLARS = [
   {
     id:'pratique', emoji:'⚡', name:'Cas Pratiques & Prompts',
     title:'Laisse l\'IA écrire ton prompt',
+    source:{ label:'LearnPrompting.org', url:'https://learnprompting.org/fr/' },
     cards:[
       'Tu passes 5 minutes à reformuler ta demande à ChatGPT et le résultat est moyen. Et si l\'IA rédigeait le prompt à ta place ? C\'est la technique du meta-prompt, et elle change tout.',
       'Mode d\'emploi : tape "Écris-moi le prompt idéal pour [ta tâche]" dans ChatGPT. L\'IA analyse ses propres préférences de formulation et te propose une demande bien plus précise que celle que tu aurais écrite.',
       'Le résultat est souvent bien meilleur que ce que tu aurais formulé toi-même. Bonus : tu apprends en lisant le prompt généré. C\'est le raccourci des gens qui tirent vraiment parti de l\'IA.'
     ],
     quiz:[
-      { q:'Tu dois créer une présentation pour ton équipe sur vos nouveaux outils, mais tu ne sais pas comment formuler ta demande. Quelle est la meilleure première étape ?', opts:['Taper "Propose-moi le meilleur prompt pour créer une présentation sur nos nouveaux outils pour mon équipe"','Taper directement "Fais-moi une présentation" et voir ce que ça donne','Chercher des modèles de présentation sur Google'], ok:0, ex:'L\'IA connaît ses préférences de formulation mieux que toi. Laisse-la définir la demande.' },
-      { q:'ChatGPT te génère un prompt de 8 lignes. Tu le trouves trop long. Que fais-tu ?', opts:['Tu ignores ce prompt et tu écris le tien de zéro','Tu demandes à ChatGPT de le raccourcir à 3 lignes en gardant l\'essentiel','Tu copies le prompt en entier sans y toucher'], ok:1, ex:'Le meta-prompt est un point de départ que tu peux toujours affiner.' },
-      { q:'Un collègue perd une heure par semaine à reformuler ses demandes à l\'IA sans jamais obtenir ce qu\'il veut. Que lui conseilles-tu ?', opts:['De changer d\'outil et d\'essayer Perplexity','De chercher des tutoriels YouTube sur le prompting','D\'utiliser le meta-prompt : demander à l\'IA d\'écrire elle-même la meilleure formulation pour sa tâche'], ok:2, ex:'Le meta-prompt est la méthode la plus rapide pour obtenir des résultats précis.' }
+      {q:'Tu dois créer une présentation pour ton équipe sur vos nouveaux outils, mais tu ne sais pas comment formuler ta demande. Quelle est la meilleure première étape ?',opts:['Taper "Propose-moi le meilleur prompt pour créer une présentation sur nos nouveaux outils pour mon équipe"','Taper directement "Fais-moi une présentation" et voir ce que ça donne','Chercher des modèles de présentation sur Google'],ok:0,ex:'L\'IA connaît ses préférences de formulation mieux que toi. Laisse-la définir la demande.'},
+      {q:'ChatGPT te génère un prompt de 8 lignes. Tu le trouves trop long. Que fais-tu ?',opts:['Tu ignores ce prompt et tu écris le tien de zéro','Tu demandes à ChatGPT de le raccourcir à 3 lignes en gardant l\'essentiel','Tu copies le prompt en entier sans y toucher'],ok:1,ex:'Le meta-prompt est un point de départ que tu peux toujours affiner.'},
+      {q:'Un collègue perd une heure par semaine à reformuler ses demandes à l\'IA sans jamais obtenir ce qu\'il veut. Que lui conseilles-tu ?',opts:['De changer d\'outil et d\'essayer Perplexity','De chercher des tutoriels YouTube sur le prompting','D\'utiliser le meta-prompt : demander à l\'IA d\'écrire elle-même la meilleure formulation pour sa tâche'],ok:2,ex:'Le meta-prompt est la méthode la plus rapide pour obtenir des résultats précis.'}
     ],
     prompt:'Écris-moi le prompt idéal pour [décris ta tâche en 1-2 phrases]. Indique le ton attendu, le format de réponse souhaité, et les informations dont tu auras besoin de ma part pour bien répondre.',
-    challenge:'Teste ce prompt maintenant dans ChatGPT. Dans 30 secondes tu auras une demande meilleure que tout ce que tu aurais écrit seul.'
+    challenge:'Teste ce prompt maintenant dans ChatGPT. Dans 30 secondes tu auras une demande meilleure que tout ce que tu aurais écrit seul.',
+    bonus:{
+      cards:[
+        'Une variante avancée : demande à l\'IA de te poser des questions avant de générer le prompt. Elle collecte les informations manquantes, puis construit une demande sur mesure. C\'est 2 minutes de plus qui valent 10 minutes de reformulations.',
+        'Crée une bibliothèque de prompts. Chaque prompt qui fonctionne bien, tu le sauvegardes. En 3 mois, tu as un arsenal personnel réutilisable pour tes tâches récurrentes : emails, résumés, présentations, analyses.'
+      ],
+      quiz:[{q:'Tu veux créer un prompt sur mesure pour rédiger tes comptes rendus de réunion chaque semaine. Quelle technique combinée donne les meilleurs résultats ?',opts:['Le meta-prompt + demander à l\'IA de te poser des questions avant de générer','Écrire le prompt directement en détaillant chaque élément toi-même','Chercher un template sur un forum spécialisé'],ok:0,ex:'Combiner meta-prompt et questions préalables produit les demandes les plus précises.'}]
+    }
   },
   {
     id:'art', emoji:'🎨', name:'Art, Médias & Création',
     title:'Un clip vidéo en 10 minutes chrono',
+    source:{ label:'Illustrate Magazine', url:'https://illustratemagazine.com/from-song-release-to-visual-campaign-how-ai-music-video-generators-are-changing-music-promotion-in-2026/' },
     cards:[
       'En 2026, créer un clip professionnel ne demande plus de caméra ni de budget. Des outils comme Runway génèrent des images animées depuis ta musique et quelques mots. Un artiste solo peut faire ce que seul un studio faisait avant.',
       'Le processus : tu importes ton fichier audio, tu décris l\'ambiance en une phrase ("nuit urbaine, néons, ralenti"), et l\'outil synchronise les visuels sur le tempo et l\'émotion de la chanson. Certains analysent même les paroles.',
       'Ce n\'est plus réservé aux musiciens. Présentation, anniversaire, contenu pour les réseaux : l\'IA peut transformer n\'importe quel audio en expérience visuelle. La question n\'est plus "ai-je les moyens ?" mais "ai-je 10 minutes ?"'
     ],
     quiz:[
-      { q:'Ton cousin a sorti un titre et veut un clip pour les réseaux, sans caméra ni logiciel de montage. Quelle option est la plus rapide ?', opts:['Engager un vidéaste professionnel','Utiliser Runway : importer la chanson et décrire l\'ambiance en quelques mots','Filmer avec son téléphone et monter manuellement'], ok:1, ex:'Un outil IA génère un clip complet en quelques minutes sans compétence technique.' },
-      { q:'Tu utilises un outil IA pour ton clip et le résultat ne correspond pas à l\'émotion de ta chanson. Quelle est la meilleure action ?', opts:['Reformuler ta description de l\'ambiance avec plus de détails','Changer d\'outil','Accepter le résultat tel quel'], ok:0, ex:'Plus ta description est précise, plus le clip correspond à l\'émotion voulue.' },
-      { q:'Un ami musicien pense que ces outils sont réservés aux experts en informatique. Que lui dis-tu ?', opts:['Il vaut mieux apprendre le montage vidéo traditionnel','Il a raison, ça nécessite des compétences techniques','En 2026 ces plateformes sont conçues pour les débutants : une chanson et quelques mots suffisent'], ok:2, ex:'Ces plateformes sont pensées pour être utilisées sans aucune compétence technique.' }
+      {q:'Ton cousin a sorti un titre et veut un clip pour les réseaux, sans caméra ni logiciel de montage. Quelle option est la plus rapide ?',opts:['Engager un vidéaste professionnel','Utiliser Runway : importer la chanson et décrire l\'ambiance en quelques mots','Filmer avec son téléphone et monter manuellement'],ok:1,ex:'Un outil IA génère un clip complet en quelques minutes sans compétence technique.'},
+      {q:'Tu utilises un outil IA pour ton clip et le résultat ne correspond pas à l\'émotion de ta chanson. Quelle est la meilleure action ?',opts:['Reformuler ta description de l\'ambiance avec plus de détails','Changer d\'outil','Accepter le résultat tel quel'],ok:0,ex:'Plus ta description est précise, plus le clip correspond à l\'émotion voulue.'},
+      {q:'Un ami musicien pense que ces outils sont réservés aux experts en informatique. Que lui dis-tu ?',opts:['Il vaut mieux apprendre le montage vidéo traditionnel','Il a raison, ça nécessite des compétences techniques','En 2026 ces plateformes sont conçues pour les débutants : une chanson et quelques mots suffisent'],ok:2,ex:'Ces plateformes sont pensées pour être utilisées sans aucune compétence technique.'}
     ],
     prompt:'Je veux créer un clip vidéo pour une chanson [décris le genre et l\'ambiance : ex. "pop mélancolique, images nocturnes, tons bleu et violet"]. Propose-moi 3 descriptions d\'ambiance précises que je peux coller dans Runway pour générer les meilleurs visuels.',
-    challenge:'Décris en une phrase le clip de la dernière chanson qui t\'a marqué. Tu viens de faire ton premier brief créatif pour une IA.'
+    challenge:'Décris en une phrase le clip de la dernière chanson qui t\'a marqué. Tu viens de faire ton premier brief créatif pour une IA.',
+    bonus:{
+      cards:[
+        'Les outils les plus utilisés en 2026 : Runway (le plus polyvalent), Kaiber (spécialisé musique), Udio (génère musique ET visuels). Certains permettent de garder un personnage cohérent sur toute la durée de la vidéo.',
+        'La clé d\'un bon rendu : ta description doit inclure 4 éléments. L\'éclairage ("lumière dorée du soir"). Le mouvement de caméra ("lent zoom arrière"). La texture ("grain de film 16mm"). L\'émotion ("nostalgie douce"). Plus c\'est précis, plus c\'est fort.'
+      ],
+      quiz:[{q:'Tu veux créer un clip avec un personnage récurrent qui reste reconnaissable d\'une scène à l\'autre. Quelle fonctionnalité cherches-tu dans l\'outil IA ?',opts:['La résolution d\'image maximale','La cohérence de personnage (character consistency)','La vitesse de génération'],ok:1,ex:'La cohérence de personnage maintient les traits physiques identiques d\'une séquence à l\'autre.'}]
+    }
   },
   {
     id:'outils', emoji:'🔭', name:'Découvertes & Outils',
     title:'Essaie les vêtements sans te lever',
+    source:{ label:'AI Apps — Août 2026', url:'https://www.aiapps.com/blog/ai-news-august-breakthroughs-launches-trends-cant-miss/' },
     cards:[
       'Depuis août 2026, certaines boutiques intègrent une IA qui te permet d\'essayer des vêtements depuis chez toi. Tu importes une photo de toi et l\'IA t\'habille en temps réel avec les pièces du catalogue. Fini les retours à répétition.',
       'La technologie analyse la forme de ton corps, la texture des tissus et l\'éclairage de ta photo pour un rendu réaliste. Fini le montage grossier d\'il y a 5 ans : les plis et les ombres sont maintenant fidèles au vrai vêtement.',
       'L\'impact est concret : moins de retours, moins de déchets. Pour les marques, c\'est aussi de la personnalisation : l\'IA peut suggérer ta taille et des associations de couleurs selon ton profil. Une technologie qui change autant l\'achat que la gestion des stocks.'
     ],
     quiz:[
-      { q:'Tu veux acheter une robe en ligne mais tu hésites sur la taille et tu as peur qu\'elle ne te ressemble pas. Que te propose le virtual try-on IA ?', opts:['Il t\'envoie automatiquement deux tailles pour que tu choisisses','Il te connecte avec un styliste en ligne','Il superpose le vêtement sur ta photo pour voir le rendu avant d\'acheter'], ok:2, ex:'Le virtual try-on te montre le résultat sur ton propre corps avant tout achat.' },
-      { q:'Un ami sceptique dit que ces essayages virtuels ressemblent encore à du Photoshop mal fait. Que lui réponds-tu ?', opts:['Il a raison, la technologie n\'est pas encore au point','En 2026, les IA analysent plis, ombres et texture pour un rendu très réaliste','C\'est du Photoshop, mais automatisé'], ok:1, ex:'Les modèles actuels reproduisent le tombé du tissu avec une précision bluffante.' },
-      { q:'Tu gères une boutique en ligne et tu veux réduire les retours clients. Quel outil peut le plus aider ?', opts:['Intégrer une fonctionnalité de virtual try-on IA sur le site','Proposer plus de photos produit','Améliorer la politique de retour'], ok:0, ex:'Le virtual try-on réduit les mauvaises surprises et donc les retours.' }
+      {q:'Tu veux acheter une robe en ligne mais tu hésites sur la taille et tu as peur qu\'elle ne te ressemble pas. Que te propose le virtual try-on IA ?',opts:['Il t\'envoie automatiquement deux tailles pour que tu choisisses','Il te connecte avec un styliste en ligne','Il superpose le vêtement sur ta photo pour voir le rendu avant d\'acheter'],ok:2,ex:'Le virtual try-on te montre le résultat sur ton propre corps avant tout achat.'},
+      {q:'Un ami sceptique dit que ces essayages virtuels ressemblent encore à du Photoshop mal fait. Que lui réponds-tu ?',opts:['Il a raison, la technologie n\'est pas encore au point','En 2026, les IA analysent plis, ombres et texture pour un rendu très réaliste','C\'est du Photoshop, mais automatisé'],ok:1,ex:'Les modèles actuels reproduisent le tombé du tissu avec une précision bluffante.'},
+      {q:'Tu gères une boutique en ligne et tu veux réduire les retours clients. Quel outil peut le plus aider ?',opts:['Intégrer une fonctionnalité de virtual try-on IA sur le site','Proposer plus de photos produit','Améliorer la politique de retour'],ok:0,ex:'Le virtual try-on réduit les mauvaises surprises et donc les retours.'}
     ],
     prompt:'Je veux acheter [décris le vêtement : type, couleur, occasion] en ligne mais j\'hésite sur la taille et le style. Aide-moi à poser les bonnes questions pour éviter un retour, et dis-moi à quoi faire attention selon ma morphologie.',
-    challenge:'La prochaine fois que tu hésites sur une taille en ligne, colle ce prompt dans ChatGPT avant de commander. Tu vas éviter un retour.'
+    challenge:'La prochaine fois que tu hésites sur une taille en ligne, colle ce prompt dans ChatGPT avant de commander.',
+    bonus:{
+      cards:[
+        'Au-delà des vêtements : la même technologie s\'applique aux lunettes, aux bijoux et aux coiffures. Des marques comme Warby Parker proposent déjà des essayages virtuels IA. Tu choisis ta monture en voyant le rendu sur ton visage, sans bouger de chez toi.',
+        'Pour les marques, l\'impact sur les données est aussi précieux que la réduction des retours. L\'IA collecte ce que les clients essaient sans acheter. Ces données anonymisées guident directement la création des prochaines collections.'
+      ],
+      quiz:[{q:'Tu travailles pour une marque de lunettes et tu veux lancer une fonctionnalité d\'essayage virtuel. Quelle est la première donnée dont tu as besoin pour que ça fonctionne bien ?',opts:['Les photos de tes produits en haute résolution','Les données morphologiques des clients (forme du visage)','Le budget marketing de la campagne'],ok:1,ex:'L\'IA a besoin de comprendre la morphologie du visage pour positionner les lunettes de façon réaliste.'}]
+    }
   },
   {
     id:'histoire', emoji:'💫', name:'Pop-Culture & Histoire',
     title:'L\'IA fait de la recherche originale',
+    source:{ label:'David Akpovi — Medium', url:'https://medium.com/@davidakpovi/ai-news-week-of-august-10-16-2026-af52646d84d2' },
     cards:[
       'En août 2026, une IA a résolu un problème de mathématiques ouvert depuis 60 ans, que les meilleurs chercheurs humains n\'avaient jamais réussi à démontrer. Un mathématicien primé a confirmé que la preuve méritait une grande revue scientifique.',
       'L\'IA n\'a pas copié une réponse existante : elle a raisonné de façon originale, exploré des pistes inédites et construit une démonstration que personne n\'avait envisagée. Ce n\'est plus de l\'exécution de tâches. C\'est de la recherche créative autonome.',
       'Cela change quelque chose de fondamental. Jusqu\'ici, l\'IA était un outil au service des chercheurs. Avec cette preuve mathématique, elle devient chercheuse elle-même. En médecine, en physique, en biologie : les implications sont vertigineuses.'
     ],
     quiz:[
-      { q:'Un ami te dit : "l\'IA ne fait que répéter ce qu\'elle a appris, elle ne crée rien." Que lui réponds-tu ?', opts:['Il a raison, l\'IA ne peut que reproduire des patterns existants','En août 2026, une IA a construit une preuve mathématique originale qu\'aucun humain n\'avait trouvée','C\'est difficile à dire, les avis sont partagés'], ok:1, ex:'Cette preuve est inédite et confirme que l\'IA peut désormais faire de la recherche originale.' },
-      { q:'Tu lis que l\'IA a résolu un "problème ouvert depuis 60 ans". Qu\'est-ce que ça signifie ?', opts:['Un défi que des générations de mathématiciens ont tenté de démontrer sans succès','Un problème que les ordinateurs ne savaient pas calculer','Un bug dans un logiciel vieux de 60 ans'], ok:0, ex:'Un problème ouvert est un défi mathématique non résolu que la communauté cherchait à démontrer.' },
-      { q:'Ton patron te demande si l\'IA pourrait contribuer à la R&D de votre secteur. Que lui réponds-tu ?', opts:['Non, l\'IA n\'est utile que pour automatiser des tâches répétitives','Oui, l\'IA commence à faire de la recherche créative dans certains domaines','Trop tôt pour se prononcer'], ok:1, ex:'La capacité de l\'IA à faire de la recherche originale ouvre des possibilités dans tous les secteurs.' }
+      {q:'Un ami te dit : "l\'IA ne fait que répéter ce qu\'elle a appris, elle ne crée rien." Que lui réponds-tu ?',opts:['Il a raison, l\'IA ne peut que reproduire des patterns existants','En août 2026, une IA a construit une preuve mathématique originale qu\'aucun humain n\'avait trouvée','C\'est difficile à dire, les avis sont partagés'],ok:1,ex:'Cette preuve est inédite et confirme que l\'IA peut désormais faire de la recherche originale.'},
+      {q:'Tu lis que l\'IA a résolu un "problème ouvert depuis 60 ans". Qu\'est-ce que ça signifie ?',opts:['Un défi que des générations de mathématiciens ont tenté de démontrer sans succès','Un problème que les ordinateurs ne savaient pas calculer','Un bug dans un logiciel vieux de 60 ans'],ok:0,ex:'Un problème ouvert est un défi mathématique non résolu que la communauté cherchait à démontrer.'},
+      {q:'Ton patron te demande si l\'IA pourrait contribuer à la R&D de votre secteur. Que lui réponds-tu ?',opts:['Non, l\'IA n\'est utile que pour automatiser des tâches répétitives','Oui, l\'IA commence à faire de la recherche créative dans certains domaines','Trop tôt pour se prononcer'],ok:1,ex:'La capacité de l\'IA à faire de la recherche originale ouvre des possibilités dans tous les secteurs.'}
     ],
     prompt:'Explique-moi comme si j\'avais 12 ans ce que sont les mathématiques des graphes, et pourquoi c\'est important qu\'une IA ait réussi à démontrer quelque chose que les humains n\'arrivaient pas à prouver depuis 60 ans.',
-    challenge:'Dans quel domaine de ta vie une IA qui fait de la recherche originale pourrait changer quelque chose pour toi ?'
+    challenge:'Dans quel domaine de ta vie une IA qui fait de la recherche originale pourrait changer quelque chose pour toi ?',
+    bonus:{
+      cards:[
+        'Ce n\'est pas la première fois que l\'IA fait une découverte. DeepMind avait déjà prédit la structure de 200 millions de protéines avec AlphaFold, accélérant la recherche médicale de plusieurs décennies. La conjecture de distance unitaire confirme que le phénomène s\'étend à d\'autres domaines.',
+        'La différence avec un calcul classique : un ordinateur traditionnel vérifie des solutions connues très vite. L\'IA raisonne : elle génère des hypothèses nouvelles, les teste, les abandonne, essaie autre chose. Ce processus d\'exploration est ce qui permet de trouver ce qu\'aucun humain n\'avait vu.'
+      ],
+      quiz:[{q:'Tu entends qu\'une IA a "prouvé" quelque chose en mathématiques. Quelle est la différence essentielle avec un simple calcul informatique rapide ?',opts:['Aucune, c\'est juste un ordinateur plus puissant','L\'IA a raisonné de façon originale et construit une démonstration qu\'aucun humain n\'avait envisagée','L\'IA a vérifié une solution déjà connue plus rapidement'],ok:1,ex:'Le raisonnement original est la clé : l\'IA n\'a pas accéléré un calcul existant, elle a trouvé une voie inédite.'}]
+    }
   },
   {
     id:'coulisses', emoji:'🔬', name:'Coulisses & Mécanique',
     title:'Pourquoi l\'IA oublie ce qu\'elle dessinait',
+    source:{ label:'Skycrumbs — Recherche IA août 2026', url:'https://skycrumbs.com/blog/ai-research-august-2026' },
     cards:[
       'Les vidéos IA ont l\'air réalistes pendant 10 secondes, puis les personnages changent de visage ou les décors se transforment bizarrement. Ce n\'est pas un bug : c\'est une limite structurelle des modèles actuels. Voici pourquoi ça arrive.',
       'Un modèle IA génère la vidéo image par image, sans mémoire de ce qu\'il a dessiné 5 secondes plus tôt. C\'est comme demander à quelqu\'un de continuer un dessin en lui cachant tout ce qu\'il a déjà fait. La cohérence s\'effrite rapidement.',
       'Meta a présenté en août 2026 une technique appelée ancrage temporel, qui permet au modèle de "se souvenir" des éléments visuels d\'une scène jusqu\'à 45-60 secondes. Les vidéos IA restent cohérentes bien plus longtemps. La prochaine génération d\'outils sera très différente.'
     ],
     quiz:[
-      { q:'Tu utilises un outil IA pour créer une vidéo et le personnage change de couleur de cheveux au milieu. Pourquoi ?', opts:['L\'outil a un bug technique qu\'il faut signaler','Le modèle n\'a pas de mémoire entre les images et perd la cohérence visuelle','La vidéo est trop longue pour l\'IA'], ok:1, ex:'Sans mémoire temporelle, l\'IA oublie ce qu\'elle a dessiné quelques secondes plus tôt.' },
-      { q:'Tu entends parler d\'"ancrage temporel" dans une vidéo IA. En termes simples, à quoi ça sert ?', opts:['À permettre à l\'IA de garder en mémoire les éléments visuels d\'une scène dans le temps','À accélérer la génération des vidéos','À améliorer la qualité des couleurs'], ok:0, ex:'L\'ancrage temporel donne à l\'IA une mémoire visuelle pour maintenir la cohérence entre les images.' },
-      { q:'Un ami dit que les vidéos IA resteront toujours incohérentes. Que lui réponds-tu ?', opts:['Des recherches de 2026 permettent déjà des vidéos cohérentes jusqu\'à 60 secondes, et ça progresse vite','Il a raison, c\'est une limite permanente','Vrai pour les courtes vidéos, pas pour les longues'], ok:0, ex:'Les avancées récentes repoussent activement cette limite, et le rythme s\'accélère.' }
+      {q:'Tu utilises un outil IA pour créer une vidéo et le personnage change de couleur de cheveux au milieu. Pourquoi ?',opts:['L\'outil a un bug technique qu\'il faut signaler','Le modèle n\'a pas de mémoire entre les images et perd la cohérence visuelle','La vidéo est trop longue pour l\'IA'],ok:1,ex:'Sans mémoire temporelle, l\'IA oublie ce qu\'elle a dessiné quelques secondes plus tôt.'},
+      {q:'Tu entends parler d\'"ancrage temporel" dans une vidéo IA. En termes simples, à quoi ça sert ?',opts:['À permettre à l\'IA de garder en mémoire les éléments visuels d\'une scène dans le temps','À accélérer la génération des vidéos','À améliorer la qualité des couleurs'],ok:0,ex:'L\'ancrage temporel donne à l\'IA une mémoire visuelle pour maintenir la cohérence entre les images.'},
+      {q:'Un ami dit que les vidéos IA resteront toujours incohérentes. Que lui réponds-tu ?',opts:['Des recherches de 2026 permettent déjà des vidéos cohérentes jusqu\'à 60 secondes, et ça progresse vite','Il a raison, c\'est une limite permanente','Vrai pour les courtes vidéos, pas pour les longues'],ok:0,ex:'Les avancées récentes repoussent activement cette limite, et le rythme s\'accélère.'}
     ],
     prompt:'Explique-moi simplement comment fonctionne la génération de vidéo par une IA : comment elle crée les images une par une, pourquoi les personnages peuvent changer d\'apparence en cours de vidéo, et ce que les chercheurs font pour résoudre ce problème.',
-    challenge:'La prochaine fois que tu vois une vidéo IA bizarre, tu sauras exactement pourquoi. Explique-le à quelqu\'un aujourd\'hui.'
+    challenge:'La prochaine fois que tu vois une vidéo IA bizarre, tu sauras exactement pourquoi. Explique-le à quelqu\'un aujourd\'hui.',
+    bonus:{
+      cards:[
+        'Le même problème existe dans la génération de texte long. Un modèle qui écrit un roman peut "oublier" le nom d\'un personnage introduit 50 pages plus tôt. Les chercheurs travaillent sur des mécanismes d\'attention longue portée pour résoudre cela aussi.',
+        'Pour compenser la limite actuelle, les créateurs IA utilisent une astuce : ils génèrent de courtes séquences de 5-10 secondes, les vérifient, puis enchaînent. C\'est plus long, mais le résultat est bien plus cohérent qu\'une génération continue.'
+      ],
+      quiz:[{q:'Tu produis du contenu avec un outil vidéo IA et tu veux éviter les incohérences. Quelle méthode pratique fonctionne le mieux aujourd\'hui ?',opts:['Générer la vidéo complète d\'un coup pour plus de cohérence','Générer de courtes séquences de 5-10 secondes et les vérifier une par une','Utiliser un outil plus ancien qui a moins de ce problème'],ok:1,ex:'Les séquences courtes permettent de contrôler la cohérence avant d\'enchaîner, ce qui donne un meilleur résultat final.'}]
+    }
   },
   {
     id:'metiers', emoji:'💼', name:'IA & Métiers',
     title:'L\'IA booste ton salaire de 62%',
+    source:{ label:'Gloat — AI Workforce Trends 2026', url:'https://gloat.com/blog/ai-workforce-trends/' },
     cards:[
       'En 2026, les travailleurs qui maîtrisent des outils IA gagnent jusqu\'à 62% de plus que leurs collègues. Dans certains secteurs tech, la prime atteint 118%. Ce n\'est plus un avantage concurrentiel : c\'est une nécessité pour rester dans la course.',
       'Les offres d\'emploi le reflètent déjà : 50% des annonces tech aux États-Unis exigent des compétences IA. Et ce n\'est pas réservé aux développeurs. Marketing, RH, finance, juridique : chaque métier voit apparaître cette exigence dans les recrutements.',
       'La bonne nouvelle : on ne parle pas de savoir coder. Savoir rédiger des prompts efficaces, utiliser ChatGPT pour gagner du temps, comprendre les limites de l\'IA dans son domaine : c\'est largement suffisant pour se démarquer aujourd\'hui.'
     ],
     quiz:[
-      { q:'Ton manager annonce que l\'entreprise intègre des outils IA dans les processus l\'année prochaine. Quelle est la meilleure réaction ?', opts:['Attendre de voir si ça devient vraiment obligatoire','Commencer à te former maintenant pour être parmi les premiers à les maîtriser','Chercher un poste dans une entreprise sans IA'], ok:1, ex:'Les pionniers internes deviennent indispensables : se former tôt est le meilleur investissement.' },
-      { q:'Tu négocies ton salaire et tu as appris à utiliser plusieurs outils IA au quotidien. Comment tu le valorises ?', opts:['Tu n\'en parles pas, ce n\'est pas une vraie compétence professionnelle','Tu le mentionnes comme une compétence clé qui te permet de travailler plus vite et mieux','Tu attends que ton manager le remarque de lui-même'], ok:1, ex:'En 2026 les compétences IA sont reconnues et valorisées dans les négociations salariales.' },
-      { q:'Une amie RH cherche à comprendre pourquoi certains candidats se démarquent autant en ce moment. Que lui expliques-tu ?', opts:['Ils maîtrisent les outils IA et savent les intégrer dans leur métier','Ils ont plus de diplômes que les autres','Ils ont plus d\'expérience internationale'], ok:0, ex:'En 2026 la maîtrise des outils IA est le principal facteur de différenciation sur le marché du travail.' }
+      {q:'Ton manager annonce que l\'entreprise intègre des outils IA dans les processus l\'année prochaine. Quelle est la meilleure réaction ?',opts:['Attendre de voir si ça devient vraiment obligatoire','Commencer à te former maintenant pour être parmi les premiers à les maîtriser','Chercher un poste dans une entreprise sans IA'],ok:1,ex:'Les pionniers internes deviennent indispensables : se former tôt est le meilleur investissement.'},
+      {q:'Tu négocies ton salaire et tu as appris à utiliser plusieurs outils IA au quotidien. Comment tu le valorises ?',opts:['Tu n\'en parles pas, ce n\'est pas une vraie compétence professionnelle','Tu le mentionnes comme une compétence clé qui te permet de travailler plus vite et mieux','Tu attends que ton manager le remarque de lui-même'],ok:1,ex:'En 2026 les compétences IA sont reconnues et valorisées dans les négociations salariales.'},
+      {q:'Une amie RH cherche à comprendre pourquoi certains candidats se démarquent autant en ce moment. Que lui expliques-tu ?',opts:['Ils maîtrisent les outils IA et savent les intégrer dans leur métier','Ils ont plus de diplômes que les autres','Ils ont plus d\'expérience internationale'],ok:0,ex:'En 2026 la maîtrise des outils IA est le principal facteur de différenciation sur le marché du travail.'}
     ],
     prompt:'Je travaille en [ton métier]. Identifie les 5 tâches de mon quotidien que l\'IA pourrait m\'aider à faire plus vite. Pour chacune, propose un outil concret et un exemple d\'utilisation immédiatement testable.',
-    challenge:'Colle ce prompt avec ton vrai métier dans ChatGPT. Une des 5 réponses va te surprendre.'
+    challenge:'Colle ce prompt avec ton vrai métier dans ChatGPT. Une des 5 réponses va te surprendre.',
+    bonus:{
+      cards:[
+        'Les métiers les plus impactés positivement : développeurs (+118%), analystes de données (+85%), professionnels du marketing (+72%). Et des profils inattendus : assistants juridiques qui utilisent l\'IA pour la jurisprudence, RH qui automatisent le tri de CV.',
+        'Comment se former sans y passer des heures : chaque semaine, choisis une tâche récurrente de ton travail et demande à ChatGPT de t\'aider à la faire. En 3 mois, tu auras naturellement intégré l\'IA dans ton quotidien professionnel.'
+      ],
+      quiz:[{q:'Tu veux te former aux outils IA sans bloquer une semaine entière. Quelle approche est la plus efficace ?',opts:['Suivre une formation certifiante complète de 40 heures','Choisir chaque semaine une tâche réelle et demander à ChatGPT de t\'aider à la faire','Regarder des tutoriels YouTube sur l\'IA en général'],ok:1,ex:'L\'apprentissage par la pratique sur ses propres tâches est le plus rapide et le plus mémorable.'}]
+    }
   },
   {
     id:'futur', emoji:'🌍', name:'Impact, Éthique & Futur',
     title:'L\'Europe oblige l\'IA à se montrer',
+    source:{ label:'MarketingProfs — AI Update août 2026', url:'https://www.marketingprofs.com/opinions/2026/55472/ai-update-august-7-2026-ai-news-and-views-from-the-past-week' },
     cards:[
       'Depuis août 2026, une règle européenne oblige tous les modèles IA à marquer leur contenu de façon visible ou détectable. Tu as le droit de savoir si ce que tu lis, vois ou écoutes a été créé par une machine. C\'est la loi.',
       'Anthropic a été parmi les premiers à s\'y conformer, en intégrant des filigranes numériques dans ses modèles déployés en Europe. Ce sont des signatures invisibles à l\'oeil nu, mais lisibles par des outils de détection : comme un code-barre caché dans le texte.',
       'La Commission européenne a infligé sa première amende significative sous l\'IA Act ce mois-ci. Pour les entreprises qui utilisent l\'IA sans en informer leurs clients, le risque financier est désormais réel. Les règles ne sont plus théoriques.'
     ],
     quiz:[
-      { q:'Tu reçois un email commercial qui te semble trop parfait pour être humain. En Europe, l\'entreprise a-t-elle l\'obligation de te dire que c\'est de l\'IA ?', opts:['Non, c\'est à toi de deviner','Oui, l\'IA Act oblige à marquer tout contenu généré par une IA','Seulement si l\'entreprise est très grande'], ok:1, ex:'L\'IA Act impose la transparence sur l\'origine du contenu, pour tous et sans exception.' },
-      { q:'Un ami entrepreneur utilise l\'IA pour écrire tous ses emails clients sans jamais le mentionner. En Europe, quel risque prend-il ?', opts:['Aucun, c\'est légal tant que le contenu est de qualité','Un risque d\'amende si ses clients ne sont pas informés que le contenu est généré par une IA','Un risque seulement si ses clients se plaignent'], ok:1, ex:'L\'IA Act prévoit des sanctions financières réelles pour les entreprises non transparentes.' },
-      { q:'Tu lis qu\'Anthropic intègre des "filigranes numériques" dans ses modèils. En langage simple, à quoi ça sert ?', opts:['À protéger les droits d\'auteur d\'Anthropic','À améliorer la qualité des réponses générées','À permettre de détecter si un texte a été créé par une IA, même quand ce n\'est pas visible'], ok:2, ex:'Un filigrane numérique est une signature cachée qui identifie l\'origine IA d\'un contenu.' }
+      {q:'Tu reçois un email commercial qui te semble trop parfait pour être humain. En Europe, l\'entreprise a-t-elle l\'obligation de te dire que c\'est de l\'IA ?',opts:['Non, c\'est à toi de deviner','Oui, l\'IA Act oblige à marquer tout contenu généré par une IA','Seulement si l\'entreprise est très grande'],ok:1,ex:'L\'IA Act impose la transparence sur l\'origine du contenu, pour tous et sans exception.'},
+      {q:'Un ami entrepreneur utilise l\'IA pour écrire tous ses emails clients sans jamais le mentionner. En Europe, quel risque prend-il ?',opts:['Aucun, c\'est légal tant que le contenu est de qualité','Un risque d\'amende si ses clients ne sont pas informés que le contenu est généré par une IA','Un risque seulement si ses clients se plaignent'],ok:1,ex:'L\'IA Act prévoit des sanctions financières réelles pour les entreprises non transparentes.'},
+      {q:'Tu lis qu\'Anthropic intègre des "filigranes numériques" dans ses modèles. En langage simple, à quoi ça sert ?',opts:['À protéger les droits d\'auteur d\'Anthropic','À améliorer la qualité des réponses générées','À permettre de détecter si un texte a été créé par une IA, même quand ce n\'est pas visible'],ok:2,ex:'Un filigrane numérique est une signature cachée qui identifie l\'origine IA d\'un contenu.'}
     ],
     prompt:'Aide-moi à repérer si un texte que j\'ai reçu a probablement été écrit par une IA. Quels sont les signes les plus courants à observer ? Et quels outils gratuits existent pour le détecter ?',
-    challenge:'La prochaine fois que tu reçois un email trop poli pour être vrai, pose-toi la question. Et maintenant tu sais qu\'en Europe, ils ont l\'obligation de te le dire.'
+    challenge:'La prochaine fois que tu reçois un email trop poli pour être vrai, pose-toi la question. En Europe, ils ont l\'obligation de te le dire.',
+    bonus:{
+      cards:[
+        'L\'IA Act classe les risques en 4 niveaux. Minimal (jeux, filtres spam) : presque aucune règle. Limité (chatbots, deepfakes) : obligation de transparence. Élevé (recrutement, crédit bancaire) : contrôles stricts. Inacceptable (surveillance de masse) : interdit.',
+        'En dehors de l\'Europe, la régulation est très différente. Les États-Unis misent sur l\'autorégulation des entreprises. La Chine impose des règles strictes sur ce que l\'IA peut dire politiquement. Le Royaume-Uni adopte une approche sectorielle. Même produit, trois mondes différents.'
+      ],
+      quiz:[{q:'Selon l\'IA Act européen, une entreprise qui utilise l\'IA pour filtrer automatiquement les CV de candidats est dans quelle catégorie de risque ?',opts:['Risque minimal, aucune règle particulière','Risque élevé, avec des contrôles stricts obligatoires','Risque inacceptable, interdit en Europe'],ok:1,ex:'Le recrutement automatisé par IA est classé à haut risque car il affecte directement l\'accès à l\'emploi.'}]
+    }
   }
 ];
 
 // STATE
-let cur = null, ci = 0, qi = 0, att = 0;
-const MAX = 3;
-const WRONGS = ['Pas tout à fait. Regarde bien les options restantes.','Presque ! Un dernier essai.','La bonne réponse est celle-là. Retiens-la, ça reviendra !'];
+let cur=null, ci=0, qi=0, att=0, bonusMode=false;
+const MAX=3;
+const WRONGS=['Pas tout à fait. Regarde bien les options restantes.','Presque ! Un dernier essai.','La bonne réponse est celle-là. Retiens-la, ça reviendra !'];
 
 // STORAGE
-function getProg() { try { return JSON.parse(localStorage.getItem('fliqo_'+WEEK_ID)||'{}'); } catch(e){return{};} }
-function saveProg(id,data) { const p=getProg(); p[id]={...(p[id]||{}),...data}; localStorage.setItem('fliqo_'+WEEK_ID,JSON.stringify(p)); }
-function isDone(id) { return getProg()[id]?.done===true; }
+function getProg(){try{return JSON.parse(localStorage.getItem('fliqo_'+WEEK_ID)||'{}')}catch(e){return{}}}
+function saveProg(id,data){const p=getProg();p[id]={...(p[id]||{}),...data};localStorage.setItem('fliqo_'+WEEK_ID,JSON.stringify(p));}
+function isDone(id){return getProg()[id]?.done===true;}
 
 // HOME
-function renderHome() {
-  const p=getProg(), done=PILLARS.filter(p=>isDone(p.id)).length;
-  document.getElementById('prog-dots').innerHTML=PILLARS.map(p=>`<div class="prog-dot ${isDone(p.id)?'done':''}"></div>`).join('');
+function renderHome(){
+  document.getElementById('prog-dots').innerHTML=PILLARS.map(p=>`<div class="pdot ${isDone(p.id)?'done':''}"></div>`).join('');
   document.getElementById('pillar-list').innerHTML=PILLARS.map(p=>`
     <div class="ptile ${isDone(p.id)?'done':''}" onclick="startPillar('${p.id}')">
       <div class="pemoji">${p.emoji}</div>
@@ -373,28 +380,58 @@ function renderHome() {
       <div class="pstatus"></div>
     </div>`).join('');
 }
-function goHome() { renderHome(); show('s-home'); }
+function goHome(){renderHome();show('s-home');}
 
 // CARDS
-function startPillar(id) { cur=PILLARS.find(p=>p.id===id); ci=0; renderCard(); show('s-card'); }
-function renderCard() {
-  document.getElementById('c-tag').textContent=cur.emoji+' '+cur.name;
-  document.getElementById('c-title').textContent=cur.title;
-  document.getElementById('c-text').textContent=cur.cards[ci];
-  const w=100/cur.cards.length;
-  document.getElementById('c-dots').innerHTML=cur.cards.map((_,i)=>`<div class="cdot ${i<=ci?'on':''}" style="width:${i===ci?w*1.5:w*0.6}px"></div>`).join('');
+function startPillar(id){cur=PILLARS.find(p=>p.id===id);ci=0;bonusMode=false;renderCard();show('s-card');}
+function startBonus(){bonusMode=true;ci=0;renderCard();show('s-card');}
+
+function getCards(){return bonusMode?cur.bonus.cards:cur.cards;}
+
+function renderCard(){
+  const cards=getCards();
+  // tag
+  const tag=document.getElementById('c-tag');
+  tag.textContent=cur.emoji+' '+cur.name;
+  tag.className='ctag'+(bonusMode?' bonus-tag':'');
+  document.getElementById('c-title').textContent=bonusMode?'Approfondir : '+cur.title:cur.title;
+  document.getElementById('c-text').textContent=cards[ci];
+
+  // source link
+  const src=document.getElementById('c-src');
+  src.href=cur.source.url; src.textContent='📎 '+cur.source.label;
+
+  // dots
+  const w=100/cards.length;
+  document.getElementById('c-dots').innerHTML=cards.map((_,i)=>`<div class="cdot ${i<=ci?'on':''}" style="width:${i===ci?w*1.8:w*0.7}px"></div>`).join('');
+
+  // back
+  const back=document.getElementById('c-back');
+  back.textContent='← '+(bonusMode?'Retour au prompt':'Accueil');
+  back.onclick=bonusMode?showReward:goHome;
+
+  // btn
   const btn=document.getElementById('c-btn');
-  if(ci<cur.cards.length-1){btn.textContent='Suivant';btn.onclick=nextCard;}
-  else{btn.textContent='Commencer le quiz';btn.onclick=startQuiz;}
+  if(ci<cards.length-1){btn.textContent='Suivant';btn.onclick=nextCard;}
+  else{btn.textContent=bonusMode?'Quiz bonus →':'Commencer le quiz';btn.onclick=bonusMode?startBonusQuiz:startQuiz;}
 }
-function nextCard(){if(ci<cur.cards.length-1){ci++;renderCard();}}
+function nextCard(){if(ci<getCards().length-1){ci++;renderCard();}}
 
 // QUIZ
-function startQuiz(){qi=0;att=0;renderQ();show('s-quiz');}
+function startQuiz(){qi=0;att=0;bonusMode=false;renderQ();show('s-quiz');}
+function startBonusQuiz(){qi=0;att=0;renderQ();show('s-quiz');}
+
+function getQuiz(){return bonusMode?cur.bonus.quiz:cur.quiz;}
+
 function renderQ(){
-  const q=cur.quiz[qi];
-  document.getElementById('q-bars').innerHTML=cur.quiz.map((_,i)=>`<div class="qbar ${i<qi?'done':''}"></div>`).join('');
-  document.getElementById('q-num').textContent='Question '+(qi+1)+' / '+cur.quiz.length;
+  const quiz=getQuiz(), q=quiz[qi];
+  // back
+  const back=document.getElementById('q-back');
+  back.textContent='← '+(bonusMode?'Retour':'Accueil');
+  back.onclick=bonusMode?showReward:goHome;
+
+  document.getElementById('q-bars').innerHTML=quiz.map((_,i)=>`<div class="qbar ${i<qi?'done':''}"></div>`).join('');
+  document.getElementById('q-num').textContent=(bonusMode?'Bonus · ':'')+'Question '+(qi+1)+' / '+quiz.length;
   document.getElementById('q-text').textContent=q.q;
   document.getElementById('q-dots').innerHTML=Array(MAX).fill(0).map(()=>'<div class="qdot"></div>').join('');
   document.getElementById('q-opts').innerHTML=q.opts.map((o,i)=>`<button class="opt" onclick="pick(this,${i})"><span class="oletter">${['A','B','C'][i]}</span>${o}</button>`).join('');
@@ -402,28 +439,32 @@ function renderQ(){
   document.getElementById('q-next').style.display='none';
 }
 function pick(btn,idx){
-  const q=cur.quiz[qi];
+  const q=getQuiz()[qi];
   if(idx===q.ok){
     btn.classList.add('correct');
     document.querySelectorAll('.opt').forEach(o=>o.disabled=true);
     fb(true,'✓ '+q.ex);
     document.getElementById('q-next').style.display='block';
   } else {
-    btn.disabled=true; btn.classList.add('wrong'); att++;
+    btn.disabled=true;btn.classList.add('wrong');att++;
     const dots=document.querySelectorAll('.qdot');
     const used=document.querySelectorAll('.qdot.used').length;
-    if(used<dots.length) dots[used].classList.add('used');
+    if(used<dots.length)dots[used].classList.add('used');
     if(att>=MAX){
       document.querySelectorAll('.opt')[q.ok].classList.add('correct');
       document.querySelectorAll('.opt').forEach(o=>o.disabled=true);
-      fb(false,WRONGS[2]); document.getElementById('q-next').style.display='block';
-    } else { fb(false,WRONGS[att-1]); }
+      fb(false,WRONGS[2]);document.getElementById('q-next').style.display='block';
+    } else {fb(false,WRONGS[att-1]);}
   }
 }
 function fb(good,msg){const el=document.getElementById('q-fb');el.textContent=msg;el.className='fb show '+(good?'good':'bad');}
 function nextQ(){
-  if(qi<cur.quiz.length-1){qi++;att=0;renderQ();}
-  else{saveProg(cur.id,{done:true});showReward();}
+  const quiz=getQuiz();
+  if(qi<quiz.length-1){qi++;att=0;renderQ();}
+  else{
+    if(bonusMode){show('s-breward');confetti();}
+    else{saveProg(cur.id,{done:true});showReward();}
+  }
 }
 
 // REWARD
@@ -431,30 +472,24 @@ function showReward(){
   document.getElementById('r-sub').textContent=cur.name+' · '+cur.title;
   document.getElementById('r-prompt').textContent=cur.prompt;
   document.getElementById('r-challenge').textContent=cur.challenge;
-  show('s-reward'); confetti();
+  show('s-reward');confetti();
 }
 function copyPrompt(){
-  navigator.clipboard.writeText(cur.prompt).then(()=>{
-    const b=document.getElementById('r-copy'); b.textContent='Copié !';
-    setTimeout(()=>b.textContent='Copier le prompt',2000);
-  }).catch(()=>{
-    // fallback for older browsers
-    const ta=document.createElement('textarea'); ta.value=cur.prompt;
-    document.body.appendChild(ta); ta.select(); document.execCommand('copy');
-    document.body.removeChild(ta);
-    const b=document.getElementById('r-copy'); b.textContent='Copié !';
-    setTimeout(()=>b.textContent='Copier le prompt',2000);
-  });
+  const txt=cur.prompt;
+  if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done).catch(fallback);}
+  else{fallback();}
+  function done(){const b=document.getElementById('r-copy');b.textContent='Copié !';setTimeout(()=>b.textContent='Copier le prompt',2000);}
+  function fallback(){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done();}
 }
-function redoQuiz(){startQuiz();}
+function redoQuiz(){bonusMode=false;startQuiz();}
 
 // CONFETTI
 function confetti(){
   const cols=['#FFD93D','#6B46F5','#FF6B6B','#4ECDC4','#fff'];
   for(let i=0;i<45;i++){
-    const el=document.createElement('div'); el.className='cp';
+    const el=document.createElement('div');el.className='cp';
     el.style.cssText=`left:${Math.random()*100}vw;top:-10px;background:${cols[Math.random()*cols.length|0]};width:${6+Math.random()*6}px;height:${6+Math.random()*6}px;animation-duration:${0.9+Math.random()*1.1}s;animation-delay:${Math.random()*0.5}s;transform:rotate(${Math.random()*360}deg);`;
-    document.body.appendChild(el); setTimeout(()=>el.remove(),2200);
+    document.body.appendChild(el);setTimeout(()=>el.remove(),2200);
   }
 }
 
