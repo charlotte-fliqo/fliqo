@@ -109,6 +109,24 @@
     .copy-btn{width:100%;padding:13px;background:rgba(255,217,61,0.09);border:1px solid rgba(255,217,61,0.22);border-radius:12px;color:var(--y);font-size:14px;font-weight:700;cursor:pointer;margin-bottom:14px;}
     .challenge{font-size:13px;color:var(--dim);text-align:center;font-style:italic;margin-bottom:22px;line-height:1.5;padding:0 8px;}
 
+    /* TRAINING */
+    .tr-bullet{font-size:15px;line-height:1.65;font-weight:500;padding:9px 0;border-bottom:1px solid var(--border);}
+    .tr-bullet:last-child{border-bottom:none;padding-bottom:0;}
+    .tr-tip{background:rgba(107,70,245,0.07);border:1px solid rgba(107,70,245,0.18);border-radius:12px;padding:14px;margin-top:16px;}
+    .tr-tip-label{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#A78BFA;text-transform:uppercase;margin-bottom:7px;}
+    body.light .tr-tip-label{color:#4A2CC4;}
+    .tr-tip-text{font-size:13px;line-height:1.55;color:var(--dim);font-style:italic;margin-bottom:10px;}
+    .tr-copy-btn{background:rgba(107,70,245,0.1);border:1px solid rgba(107,70,245,0.25);border-radius:9px;color:#A78BFA;font-size:12px;font-weight:700;padding:6px 13px;cursor:pointer;}
+    body.light .tr-copy-btn{color:#4A2CC4;}
+    .tr-nav{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding:0 2px;}
+    .tr-nav-btn{background:var(--card);border:1px solid var(--border);border-radius:12px;width:48px;height:48px;font-size:20px;cursor:pointer;color:var(--text);transition:opacity 0.2s;}
+    .tr-nav-btn:disabled{opacity:0.25;cursor:default;}
+    .tr-dots{display:flex;gap:5px;align-items:center;}
+    .tr-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.12);transition:background 0.25s;}
+    body.light .tr-dot{background:rgba(0,0,0,0.1);}
+    .tr-dot.on{background:#6B46F5;width:18px;border-radius:4px;}
+    .tr-ext{display:block;text-align:center;text-decoration:none;padding:13px;margin-top:6px;width:100%;background:transparent;color:var(--dim);font-size:14px;font-weight:600;border:1px solid var(--border);border-radius:14px;cursor:pointer;}
+
     /* CONFETTI */
     @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0;}}
     .cp{position:fixed;border-radius:2px;animation:fall linear forwards;pointer-events:none;z-index:999;}
@@ -134,7 +152,7 @@
     <div class="flabel">📚 Formation IA de la semaine</div>
     <div class="ftitle">Apprendre le prompting par la pratique</div>
     <div class="fdesc">LearnPrompting.org est le guide gratuit le plus complet sur l'art de formuler des demandes à l'IA. Disponible en français, accessible aux débutants, avec des exercices concrets. 30 minutes suffisent pour commencer.</div>
-    <a class="flink" href="https://learnprompting.org/fr/" target="_blank">Ouvrir le guide →</a>
+    <button class="flink" onclick="showTraining()" style="border:none;cursor:pointer;">Explorer le guide →</button>
   </div>
 </div>
 
@@ -186,6 +204,31 @@
     <button class="btn-purple" onclick="startBonus()">Approfondir ce sujet →</button>
     <button class="btn-y" onclick="goHome()" style="margin-top:10px;">Retour à l'accueil</button>
     <button class="btn-ghost" onclick="redoQuiz()">Rejouer le quiz</button>
+  </div>
+</div>
+
+<!-- TRAINING -->
+<div class="screen" id="s-training">
+  <button class="back" onclick="goHome()">← Accueil</button>
+  <div class="c-hdr" style="padding-top:8px;">
+    <div class="ctag" style="background:rgba(107,70,245,0.1);border-color:rgba(107,70,245,0.2);color:#A78BFA;" id="tr-tag">📚 Formation IA</div>
+    <div class="ctitle" id="tr-title"></div>
+  </div>
+  <div class="card-area">
+    <div class="card-box">
+      <div id="tr-bullets"></div>
+      <div class="tr-tip">
+        <div class="tr-tip-label" id="tr-tip-label"></div>
+        <div class="tr-tip-text" id="tr-tip-text"></div>
+        <button class="tr-copy-btn" id="tr-copy" onclick="copyTip()">Copier</button>
+      </div>
+    </div>
+    <div class="tr-nav">
+      <button class="tr-nav-btn" id="tr-prev" onclick="prevTraining()">←</button>
+      <div class="tr-dots" id="tr-dots"></div>
+      <button class="tr-nav-btn" id="tr-next" onclick="nextTraining()">→</button>
+    </div>
+    <a class="tr-ext" href="https://learnprompting.org/fr/" target="_blank">Voir le guide complet →</a>
   </div>
 </div>
 
@@ -375,7 +418,82 @@ const PILLARS = [
 ];
 
 // STATE
-let cur=null, ci=0, qi=0, att=0, bonusMode=false;
+let cur=null, ci=0, qi=0, att=0, bonusMode=false, ti=0;
+
+const TRAINING = [
+  {
+    num:1, emoji:'💬', title:'C\'est quoi un prompt ?',
+    bullets:[
+      'Tout ce que tu tapes à l\'IA est un prompt. La formulation change tout au résultat.',
+      'Même question posée vaguement vs précisément : deux réponses complètement différentes.',
+      'Savoir formuler = multiplier la valeur de l\'IA par 10, sans rien apprendre d\'autre.'
+    ],
+    tip:{label:'Teste ça maintenant',text:'Pose deux fois la même question : une fois vague ("donne-moi des idées pour mon projet"), une fois précise ("donne-moi 5 idées concrètes pour [ton projet], format : titre + 1 phrase chacune"). Compare les résultats.'}
+  },
+  {
+    num:2, emoji:'🎯', title:'Instructions directes',
+    bullets:[
+      'Dis exactement ce que tu veux. Inclus le format de la réponse attendue.',
+      'L\'IA va souvent plus loin que tes instructions si tu es précis. C\'est normal.',
+      'Exemple : "Remplace tous les noms par [NOM]" → travail fait en 3 secondes.'
+    ],
+    tip:{label:'Prompt à copier',text:'Dans le texte suivant, remplace tous les noms de personnes par [NOM], les entreprises par [ENTREPRISE], et les chiffres sensibles par [CHIFFRE]. Réponds uniquement avec le texte modifié. Voici le texte : [colle ton texte]'}
+  },
+  {
+    num:3, emoji:'🎭', title:'Rôle prompting',
+    bullets:[
+      'Commence par "Tu es [expert]" avant ta question. L\'IA adopte le ton, le niveau, le vocabulaire.',
+      'Idéal pour : relire un contrat, préparer un entretien, corriger un texte avec exigence.',
+      'Moins spectaculaire sur les IA récentes, mais utile pour cadrer le niveau attendu.'
+    ],
+    tip:{label:'Prompt à copier',text:'Tu es une éditrice littéraire francophone, exigeante sur le style et la clarté. Relis ce texte et dis-moi ce qui est à retravailler, en étant directe et sans flatter. Voici le texte : [colle ton texte]'}
+  },
+  {
+    num:4, emoji:'📋', title:'Few-shot : montre, ne dis pas',
+    bullets:[
+      'Montre des exemples au lieu d\'expliquer. L\'IA repère le modèle et le reproduit.',
+      'Idéal pour : tes posts, tes emails types, tes résumés récurrents.',
+      'Plus tu donnes d\'exemples (3 minimum), plus l\'imitation est fidèle.'
+    ],
+    tip:{label:'Prompt à copier',text:'Voici 3 textes que j\'ai écrits : [texte 1] / [texte 2] / [texte 3]. Maintenant écris un texte sur [sujet] dans exactement le même style, ton et longueur. Ne l\'explique pas, produis-le directement.'}
+  },
+  {
+    num:5, emoji:'🧠', title:'Chain of Thought',
+    bullets:[
+      'Ajoute "Réfléchis étape par étape" à la fin. L\'IA fait moins d\'erreurs sur les problèmes complexes.',
+      'Indispensable pour : calculs, décisions à critères multiples, analyses.',
+      'Le raisonnement visible te permet aussi de repérer où l\'IA déraille.'
+    ],
+    tip:{label:'Prompt à copier',text:'[Ta question complexe, calcul ou décision]. Réfléchis étape par étape avant de répondre, et montre ton raisonnement intermédiaire.'}
+  },
+  {
+    num:6, emoji:'🗂️', title:'Generated Knowledge',
+    bullets:[
+      'En 2 étapes : d\'abord génère les faits pertinents, puis utilise-les pour ta vraie question.',
+      'Le résultat est nettement plus riche et précis qu\'en posant tout d\'un coup.',
+      'Parfait pour : écrire un article, préparer une réunion, monter un dossier de fond.'
+    ],
+    tip:{label:'Prompt en 2 temps',text:'Étape 1 : "Génère 8 informations clés sur [sujet] : chiffres, tendances, acteurs principaux, points de débat." Étape 2 : "Utilise ces informations pour rédiger [ce que tu veux produire]."'}
+  },
+  {
+    num:7, emoji:'✍️', title:'Style d\'écriture',
+    bullets:[
+      'Par défaut, l\'IA écrit neutre et fade. Spécifie le ton pour changer ça.',
+      '"Direct, sans fioritures, comme à un ami" change tout. Essaie.',
+      'Colle 3 de tes textes + demande d\'imiter ton style : résultat souvent indiscernable du tien.'
+    ],
+    tip:{label:'Prompt à copier',text:'Voici des exemples de ma façon d\'écrire : [texte 1] / [texte 2]. Reproduis mon style pour écrire [sujet]. Même registre, même longueur, même énergie. Pas d\'introduction générique.'}
+  },
+  {
+    num:8, emoji:'⚠️', title:'L\'IA invente. Toujours vérifier.',
+    bullets:[
+      'L\'IA hallucine : chiffres, dates, citations. Avec une totale assurance, sans signal d\'alerte.',
+      'Ne jamais réutiliser un chiffre ou une source sans le vérifier ailleurs.',
+      'Astuce : demande "Quels points de cette réponse pourraient être inexacts ?" L\'IA te dira honnêtement.'
+    ],
+    tip:{label:'Réflexe à adopter',text:'À la fin de n\'importe quelle réponse importante, ajoute cette phrase : "Quels points de cette réponse sont susceptibles d\'être inexacts ou à vérifier ?"'}
+  }
+];
 const MAX=3;
 const WRONGS=['Pas tout à fait. Regarde bien les options restantes.','Presque ! Un dernier essai.','La bonne réponse est celle-là. Retiens-la, ça reviendra !'];
 
@@ -496,6 +614,31 @@ function copyPrompt(){
   function fallback(){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done();}
 }
 function redoQuiz(){bonusMode=false;startQuiz();}
+
+// TRAINING
+function showTraining(){ti=0;renderTraining();show('s-training');}
+function renderTraining(){
+  const t=TRAINING[ti];
+  document.getElementById('tr-tag').textContent='📚 Formation · '+t.num+'/8';
+  document.getElementById('tr-title').textContent=t.emoji+' '+t.title;
+  document.getElementById('tr-bullets').innerHTML=t.bullets.map(b=>`<div class="tr-bullet">${b}</div>`).join('');
+  document.getElementById('tr-tip-label').textContent=t.tip.label;
+  document.getElementById('tr-tip-text').textContent=t.tip.text;
+  document.getElementById('tr-copy').textContent='Copier';
+  document.getElementById('tr-dots').innerHTML=TRAINING.map((_,i)=>`<div class="tr-dot${i===ti?' on':''}"></div>`).join('');
+  const prev=document.getElementById('tr-prev');
+  const next=document.getElementById('tr-next');
+  prev.disabled=ti===0;
+  next.textContent=ti===TRAINING.length-1?'✓':'→';
+}
+function nextTraining(){if(ti<TRAINING.length-1){ti++;renderTraining();}else{goHome();}}
+function prevTraining(){if(ti>0){ti--;renderTraining();}}
+function copyTip(){
+  const txt=TRAINING[ti].tip.text;
+  const b=document.getElementById('tr-copy');
+  if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>{b.textContent='Copié !';setTimeout(()=>b.textContent='Copier',2000);});}
+  else{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);b.textContent='Copié !';setTimeout(()=>b.textContent='Copier',2000);}
+}
 
 // CONFETTI
 function confetti(){
