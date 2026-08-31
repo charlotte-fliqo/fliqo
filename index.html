@@ -9,8 +9,17 @@
   <title>fliqo · 1 sept. 2026</title>
   <style>
     *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-    :root{--y:#FFD93D;--navy:#08080F;--card:#12121E;--purple:#6B46F5;--dim:rgba(255,255,255,0.42);--border:rgba(255,255,255,0.08);}
-    body{background:var(--navy);color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:430px;margin:0 auto;min-height:100vh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);}
+    :root{--y:#FFD93D;--navy:#08080F;--card:#12121E;--purple:#6B46F5;--dim:rgba(255,255,255,0.42);--border:rgba(255,255,255,0.08);--text:#fff;--row-bg:rgba(255,255,255,0.05);}
+    body{background:var(--navy);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:430px;margin:0 auto;min-height:100vh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);}
+    body.light{--navy:#F5F4EF;--card:#FFFFFF;--text:#0A0A0A;--dim:rgba(0,0,0,0.45);--border:rgba(0,0,0,0.09);--row-bg:rgba(0,0,0,0.04);}
+    body.light .pdot{background:rgba(0,0,0,0.1);}body.light .pdot.done{background:var(--y);}
+    body.light .pstatus{background:rgba(0,0,0,0.1);}body.light .ptile.done .pstatus{background:var(--y);}
+    body.light .qbar{background:rgba(0,0,0,0.08);}body.light .qbar.done{background:var(--y);}
+    body.light .cdot{background:rgba(0,0,0,0.1);}body.light .cdot.on{background:var(--y);}
+    body.light .oletter{background:rgba(0,0,0,0.06);}body.light .opt.correct .oletter{background:var(--y);color:#000;}
+    body.light .qdot{background:rgba(0,0,0,0.1);}body.light .qdot.used{background:#E05050;}
+    body.light .src-link{color:rgba(0,0,0,0.3);}body.light .src-link:hover{color:rgba(0,0,0,0.55);}
+    .theme-btn{background:none;border:1px solid var(--border);border-radius:20px;padding:5px 11px;cursor:pointer;font-size:14px;color:var(--dim);transition:border-color 0.2s;}
     .screen{display:none;flex-direction:column;min-height:100vh;}
     .screen.active{display:flex;}
 
@@ -18,8 +27,8 @@
     .hdr{padding:52px 22px 16px;display:flex;justify-content:space-between;align-items:center;}
     .logo{font-size:24px;font-weight:900;letter-spacing:-1px;}
     .logo span{color:var(--y);}
-    .week-tag{font-size:11px;font-weight:700;color:var(--dim);background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:20px;padding:5px 12px;}
-    .prog-row{margin:0 22px 16px;background:rgba(255,255,255,0.05);border-radius:10px;padding:11px 15px;display:flex;align-items:center;gap:10px;}
+    .week-tag{font-size:11px;font-weight:700;color:var(--dim);background:var(--row-bg);border:1px solid var(--border);border-radius:20px;padding:5px 12px;}
+    .prog-row{margin:0 22px 16px;background:var(--row-bg);border-radius:10px;padding:11px 15px;display:flex;align-items:center;gap:10px;}
     .prog-label{font-size:12px;color:var(--dim);flex:1;}
     .prog-dots{display:flex;gap:5px;}
     .pdot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.12);transition:background 0.3s;}
@@ -75,7 +84,7 @@
     .qdot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.13);transition:background 0.2s;}
     .qdot.used{background:#E05050;}
     .opts{display:flex;flex-direction:column;gap:9px;}
-    .opt{padding:13px 15px;background:var(--card);border:1px solid var(--border);border-radius:13px;display:flex;align-items:flex-start;gap:11px;cursor:pointer;font-size:14px;font-weight:500;line-height:1.4;text-align:left;color:#fff;transition:border-color 0.2s;width:100%;}
+    .opt{padding:13px 15px;background:var(--card);border:1px solid var(--border);border-radius:13px;display:flex;align-items:flex-start;gap:11px;cursor:pointer;font-size:14px;font-weight:500;line-height:1.4;text-align:left;color:var(--text);transition:border-color 0.2s;width:100%;}
     .opt:disabled{opacity:0.4;cursor:default;}
     .opt.correct{border-color:var(--y);background:rgba(255,217,61,0.07);}
     .opt.wrong{border-color:#E05050;background:rgba(224,80,80,0.06);}
@@ -109,7 +118,10 @@
 <div class="screen active" id="s-home">
   <div class="hdr">
     <div class="logo">fli<span>q</span>o</div>
-    <div class="week-tag">1 sept. 2026</div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="theme-btn" id="theme-btn" onclick="toggleTheme()">☀️</button>
+      <div class="week-tag">1 sept. 2026</div>
+    </div>
   </div>
   <div class="prog-row">
     <div class="prog-label">Ta progression cette semaine</div>
@@ -496,7 +508,23 @@ function confetti(){
 // UTIL
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
 
+// THEME
+function initTheme(){
+  if(localStorage.getItem('fliqo_theme')==='light')document.body.classList.add('light');
+  updateThemeBtn();
+}
+function toggleTheme(){
+  document.body.classList.toggle('light');
+  localStorage.setItem('fliqo_theme',document.body.classList.contains('light')?'light':'dark');
+  updateThemeBtn();
+}
+function updateThemeBtn(){
+  const b=document.getElementById('theme-btn');
+  if(b)b.textContent=document.body.classList.contains('light')?'🌙':'☀️';
+}
+
 // INIT
+initTheme();
 renderHome();
 </script>
 </body>
